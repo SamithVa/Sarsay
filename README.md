@@ -26,10 +26,14 @@ Requirements: macOS, the Xcode Command Line Tools (`xcode-select --install`), an
 
 ```bash
 git clone https://github.com/SamithVa/khmer-phonetic-ime.git
-cd khmer-phonetic-ime/macos
-# put the model at ../engine-rs/model/sarsay.bin (see engine-rs/README.md)
-make install
+cd khmer-phonetic-ime
+curl -L --create-dirs -o engine-rs/model/sarsay.bin \
+  https://github.com/SamithVa/khmer-phonetic-ime/releases/download/model-v1/sarsay.bin
+cd macos && make install
 ```
+
+The model (21.5 MB) comes from the [model-v1 release](https://github.com/SamithVa/khmer-phonetic-ime/releases/tag/model-v1).
+To build it yourself, see [engine-rs/README.md](engine-rs/README.md).
 
 Then open **System Settings → Keyboard → Text Input → Edit…**, click **+**, choose
 **Khmer → Sarsay**, and add it.

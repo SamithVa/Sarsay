@@ -19,7 +19,15 @@ changed tail. `context` is accepted but not used yet (the Python n-gram path ign
 
 ## Model
 
-`model/sarsay.bin` (not in git) is written on the server by `pipeline/export_native.py`:
+`model/sarsay.bin` is not in git. Download the released one (21.5 MB, the `p3e7` model below):
+
+```bash
+curl -L --create-dirs -o model/sarsay.bin \
+  https://github.com/SamithVa/khmer-phonetic-ime/releases/download/model-v1/sarsay.bin
+shasum -a 256 model/sarsay.bin   # be9b638e43b9bd147a82a52358e8c181085f48ca959b04711e2e87ff3d07f823
+```
+
+Or build it with `pipeline/export_native.py` after building the data (see `docs/engine.md`):
 
 ```bash
 # on the server, in kh-pinyin/
