@@ -50,9 +50,24 @@ Then add it in **System Settings → Keyboard → Text Input → Edit… → + �
 | Python | 0.076 | 391 MB | 2.6 |
 | Python + neural reranker | 0.074 | + 25M params | 12.7 (GPU) |
 
+## How it works
+
+```mermaid
+flowchart LR
+    K["knhomjongtovphsar"] --> L["Lexicon lookup<br/>knhom → ខ្ញុំ, jong → ចង់ …"]
+    L --> G["Word lattice<br/>every possible split"]
+    G --> B["Beam search<br/>+ syllable 4-gram LM"]
+    B --> C["ខ្ញុំចង់ទៅផ្សារ"]
+```
+
+Each key extends a lattice of possible Khmer words, taken from a lexicon learned from 1.78M
+romanized sentence pairs. A language model trained on 190M Khmer syllables picks the most likely
+path. Read the step-by-step walkthrough with diagrams:
+**[How Sarsay works](docs/how-it-works.md)** (also on [my blog](https://samithva.github.io/posts/llm/2026-12-02-sarsay-khmer-ime/)).
+
 ## Learn more
 
-- [How it works and how to rebuild the data](docs/engine.md)
+- [Engine details and how to rebuild the data](docs/engine.md)
 - [Mac keyboard](macos/README.md) · [Rust engine and model sizes](engine-rs/README.md) · [Neural reranker](docs/reranker.md)
 - [Web playground](docs/engine.md#command-line-and-web-playground) · [Original design](docs/design.md)
 
