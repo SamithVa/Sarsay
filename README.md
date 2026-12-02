@@ -221,3 +221,8 @@ tmux new-session -d -s kh-ime "cd /data1/wanshan/llm/kh-pinyin && CUDA_VISIBLE_D
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## macOS input method
+
+`macos/` holds Sarsay for macOS, an InputMethodKit IME that uses this engine.
+See [macos/README.md](macos/README.md).
