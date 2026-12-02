@@ -17,35 +17,38 @@ Khmer without spaces; a floating window lists ranked candidates.
 While the engine is unreachable the window says so in red, and `Space`/`Enter`
 commit the raw Latin you typed so you are never stuck.
 
-## Prototype: candidates come from the engine over HTTP
+## Engine: built in, no server
 
-For now the IME asks the Python engine (`web/app.py`, `POST /api/decode`) for
-candidates. The engine runs on the GPU server; reach it with a tunnel:
+The IME links the native engine (`engine-rs/`, Rust, as `libsarsay.a`) and ships its
+model inside the app (`Contents/Resources/sarsay.bin`, 21.5 MB), so it works offline
+with about 0.3 ms per keystroke. `make` builds the Rust library first (needs `cargo`) and
+copies the model from `engine-rs/model/sarsay.bin` (see `engine-rs/README.md` for how
+to export or fetch it; `make MODEL=path/to/model.bin` picks another one).
+
+The HTTP engine (`web/app.py`) is still available, for example to try
+the neural reranker:
 
 ```bash
-ssh -N -L 8765:localhost:8765 wanshan@10.103.11.97
-```
-
-To point the IME elsewhere:
-
-```bash
+ssh -N -L 8765:localhost:8765 <server>   # if web/app.py runs on another machine
+defaults write com.samithva.inputmethod.Sarsay Engine server
 defaults write com.samithva.inputmethod.Sarsay ServerURL http://localhost:8765
 ```
 
-The candidate source is behind a small protocol, `CandidateSource` in
-`Sources/CandidateSource.swift`. A native engine (Swift or Rust with a
-compressed LM) only has to implement its one method and be returned from
-`Sarsay.source` in `Sources/InputController.swift`.
+`defaults delete com.samithva.inputmethod.Sarsay Engine` switches back to the built-in
+engine (restart the IME: `pkill -x Sarsay`). A build without a model also falls back to
+the server. Both sources implement the one-method `CandidateSource` protocol in
+`Sources/CandidateSource.swift`; `CandidateSources.makeDefault()` picks one.
 
 ## Build and install
 
-Needs only the Xcode Command Line Tools (`xcode-select --install`); full Xcode
-is not required.
+Needs the Xcode Command Line Tools (`xcode-select --install`) and Rust (`cargo`);
+full Xcode is not required.
 
 ```bash
 cd macos
 make test        # composer unit tests, no server needed
-make live-test   # real candidates from the engine (tunnel must be up)
+make native-test # end-to-end conversions through the built-in engine and model
+make live-test   # real candidates from the HTTP engine (tunnel must be up)
 make install     # builds, copies to ~/Library/Input Methods, registers it
 ```
 
@@ -73,5 +76,7 @@ process is stopped by the install).
 - `Sources/InputController.swift`: maps key events to the composer, marked
   text, commits, Shift toggle and the input menu.
 - `Sources/CandidatePanel.swift`: the floating candidate window.
-- `Sources/HTTPCandidateSource.swift`: the prototype engine client.
+- `Sources/NativeCandidateSource.swift`: the built-in engine (C API of `engine-rs`)
+  and the source selection.
+- `Sources/HTTPCandidateSource.swift`: the HTTP engine client.
 - `tools/`: icon generator and the input source registration helper.

@@ -8,7 +8,7 @@ enum Sarsay {
     static var latinMode = NSEvent.modifierFlags.contains(.capsLock)
     /// Last Caps Lock state seen, so only a change of it switches modes.
     static var capsLockOn = NSEvent.modifierFlags.contains(.capsLock)
-    static let source: CandidateSource = HTTPCandidateSource.fromDefaults()
+    static let source: CandidateSource = CandidateSources.makeDefault()
 }
 
 @objc(SarsayInputController)
