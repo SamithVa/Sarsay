@@ -25,11 +25,11 @@ with about 0.3 ms per keystroke. `make` builds the Rust library first (needs `ca
 copies the model from `engine-rs/model/sarsay.bin` (see `engine-rs/README.md` for how
 to export or fetch it; `make MODEL=path/to/model.bin` picks another one).
 
-The HTTP engine (`web/app.py` on the GPU server) is still available, for example to try
+The HTTP engine (`web/app.py`) is still available, for example to try
 the neural reranker:
 
 ```bash
-ssh -N -L 8765:localhost:8765 wanshan@10.103.11.97
+ssh -N -L 8765:localhost:8765 <server>   # if web/app.py runs on another machine
 defaults write com.samithva.inputmethod.Sarsay Engine server
 defaults write com.samithva.inputmethod.Sarsay ServerURL http://localhost:8765
 ```
