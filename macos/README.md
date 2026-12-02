@@ -11,7 +11,8 @@ Khmer without spaces; a floating window lists ranked candidates.
 | `↑` / `↓` / `Tab` | move the highlight |
 | `Backspace` | edit the buffer |
 | `Esc` | cancel the buffer |
-| tap `Shift` | toggle Latin passthrough (also in the input menu) |
+| `Caps Lock` | switch English ↔ Sarsay, like Pinyin (light on = English, lowercase letters; Shift for capitals) |
+| tap `Shift` | same toggle without Caps Lock (also in the input menu) |
 
 While the engine is unreachable the window says so in red, and `Space`/`Enter`
 commit the raw Latin you typed so you are never stuck.
@@ -59,7 +60,9 @@ Build products go to `macos/build/`, which git ignores.
 4. Switch to it from the input menu in the menu bar, or with `Ctrl-Space` /
    the Globe key.
 
-If Sarsay does not appear in the list, log out and back in once. After
+If Caps Lock switches to ABC instead of toggling Sarsay's English mode, turn off
+*Use the Caps Lock key to switch to and from ABC* in the same Input Sources
+sheet. If Sarsay does not appear in the list, log out and back in once. After
 `make install` on an update, switch to another input source and back (the old
 process is stopped by the install).
 

@@ -3,8 +3,11 @@ import InputMethodKit
 
 /// Process-wide state shared by every input controller (one per client text view).
 enum Sarsay {
-    /// Latin passthrough: keys go straight to the app. Toggled by tapping Shift or from the menu.
-    static var latinMode = false
+    /// English (Latin passthrough): keys go straight to the app. Toggled by Caps Lock,
+    /// by tapping Shift, or from the input menu.
+    static var latinMode = NSEvent.modifierFlags.contains(.capsLock)
+    /// Last Caps Lock state seen, so only a change of it switches modes.
+    static var capsLockOn = NSEvent.modifierFlags.contains(.capsLock)
     static let source: CandidateSource = HTTPCandidateSource.fromDefaults()
 }
 
@@ -32,6 +35,14 @@ final class SarsayInputController: IMKInputController, ComposerDelegate {
         let mods = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
 
         if event.type == .flagsChanged {
+            // Caps Lock switches English <-> Sarsay, like Pinyin's Caps Lock to ABC.
+            let caps = mods.contains(.capsLock)
+            if caps != Sarsay.capsLockOn {
+                Sarsay.capsLockOn = caps
+                shiftArmed = false
+                setLatinMode(caps)
+                return false
+            }
             let onlyShift = mods.subtracting([.capsLock, .numericPad, .function]) == .shift
             if onlyShift {
                 shiftArmed = true
@@ -46,7 +57,7 @@ final class SarsayInputController: IMKInputController, ComposerDelegate {
         guard event.type == .keyDown else { return false }
         shiftArmed = false
 
-        if Sarsay.latinMode { return false }
+        if Sarsay.latinMode { return insertLatin(event, mods: mods) }
         if !mods.intersection([.command, .control, .option]).isEmpty {
             return false       // shortcuts belong to the app; the buffer stays as it is
         }
@@ -79,6 +90,11 @@ final class SarsayInputController: IMKInputController, ComposerDelegate {
     override func activateServer(_ sender: Any!) {
         super.activateServer(sender)
         composer.resetContext()
+        let caps = NSEvent.modifierFlags.contains(.capsLock)   // may have changed while away
+        if caps != Sarsay.capsLockOn {
+            Sarsay.capsLockOn = caps
+            Sarsay.latinMode = caps
+        }
     }
 
     override func deactivateServer(_ sender: Any!) {
@@ -129,10 +145,26 @@ final class SarsayInputController: IMKInputController, ComposerDelegate {
 
     // MARK: - Latin mode and menu
 
-    private func toggleLatinMode() {
-        Sarsay.latinMode.toggle()
+    /// In English mode keys go to the app unchanged, except that Caps Lock (which is
+    /// what put us in English mode) does not uppercase letters: like ABC after
+    /// Pinyin's Caps Lock switch, you get lowercase, and Shift for capitals.
+    private func insertLatin(_ event: NSEvent, mods: NSEvent.ModifierFlags) -> Bool {
+        guard mods.contains(.capsLock),
+              mods.intersection([.command, .control, .option]).isEmpty,
+              let typed = event.characters, typed.count == 1, typed.first!.isLetter,
+              let plain = event.characters(byApplyingModifiers: mods.subtracting(.capsLock)),
+              plain != typed else { return false }
+        client()?.insertText(plain, replacementRange: NSRange(location: NSNotFound, length: NSNotFound))
+        return true
+    }
+
+    private func toggleLatinMode() { setLatinMode(!Sarsay.latinMode) }
+
+    private func setLatinMode(_ on: Bool) {
+        guard on != Sarsay.latinMode else { return }
+        Sarsay.latinMode = on
         if Sarsay.latinMode { composer.flushRaw() }
-        modeHint = Sarsay.latinMode ? "ABC  Latin passthrough" : "ខ្មែរ  Sarsay"
+        modeHint = Sarsay.latinMode ? "A  English" : "ក  សរសេរ Sarsay"
         refreshPanel()
         let hint = modeHint
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
@@ -144,7 +176,7 @@ final class SarsayInputController: IMKInputController, ComposerDelegate {
 
     override func menu() -> NSMenu! {
         let m = NSMenu()
-        let latin = NSMenuItem(title: "Latin passthrough (tap Shift)",
+        let latin = NSMenuItem(title: "English (Caps Lock or tap Shift)",
                                action: #selector(menuToggleLatin(_:)), keyEquivalent: "")
         latin.state = Sarsay.latinMode ? .on : .off
         m.addItem(latin)
