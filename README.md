@@ -25,14 +25,14 @@ otmeanwifite        →   អត់មានwifiទេ
 Requirements: macOS, the Xcode Command Line Tools (`xcode-select --install`), and Rust (`cargo`).
 
 ```bash
-git clone https://github.com/SamithVa/khmer-phonetic-ime.git
-cd khmer-phonetic-ime
+git clone https://github.com/SamithVa/Sarsay.git
+cd Sarsay
 curl -L --create-dirs -o engine-rs/model/sarsay.bin \
-  https://github.com/SamithVa/khmer-phonetic-ime/releases/download/model-v1/sarsay.bin
+  https://github.com/SamithVa/Sarsay/releases/download/model-v1/sarsay.bin
 cd macos && make install
 ```
 
-The model (21.5 MB) comes from the [model-v1 release](https://github.com/SamithVa/khmer-phonetic-ime/releases/tag/model-v1).
+The model (21.5 MB) comes from the [model-v1 release](https://github.com/SamithVa/Sarsay/releases/tag/model-v1).
 To build it yourself, see [engine-rs/README.md](engine-rs/README.md).
 
 Then open **System Settings → Keyboard → Text Input → Edit…**, click **+**, choose

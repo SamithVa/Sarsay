@@ -23,7 +23,7 @@ changed tail. `context` is accepted but not used yet (the Python n-gram path ign
 
 ```bash
 curl -L --create-dirs -o model/sarsay.bin \
-  https://github.com/SamithVa/khmer-phonetic-ime/releases/download/model-v1/sarsay.bin
+  https://github.com/SamithVa/Sarsay/releases/download/model-v1/sarsay.bin
 shasum -a 256 model/sarsay.bin   # be9b638e43b9bd147a82a52358e8c181085f48ca959b04711e2e87ff3d07f823
 ```
 
