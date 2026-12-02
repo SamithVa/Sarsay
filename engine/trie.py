@@ -6,6 +6,7 @@ trie walk plus subtree top-M would give, with O(1) lookups from Python.
 A second index keyed by `loose_key` serves unseen spellings at a penalty.
 """
 import heapq
+import os
 from collections import defaultdict, namedtuple
 
 from engine.normalizer import loose_key, latin_key
@@ -14,10 +15,13 @@ Entry = namedtuple("Entry", "khmer cost toks key kind")   # kind: lex | loose | 
 
 
 class LexiconTrie:
-    def __init__(self, lm, path="data/processed/lexicon.tsv", top_k=12, prefix_m=4,
-                 loose_penalty=2.5, lat_penalty=3.0, extra_words=()):
+    def __init__(self, lm, path=None, top_k=12, prefix_m=4,
+                 loose_penalty=2.5, lat_penalty=3.0, extra_words=(), loose_level=1, loose_per_key=3):
         self.lm = lm
+        self.loose_level = loose_level
+        path = path or os.environ.get("KH_LEX", "data/processed/lexicon.tsv")   # KH_LEX: experiments
         raw = defaultdict(list)
+        no_predict = set()
         with open(path, encoding="utf-8") as f:
             for line in f:
                 if line.startswith("#"):
@@ -26,6 +30,8 @@ class LexiconTrie:
                 if not key or not khmer:
                     continue
                 cost = float(cost)
+                if src == "pair" and int(count) < 2:
+                    no_predict.add((key, khmer))   # seen once: decode it, but never predict it
                 if khmer[0].isascii():
                     # Latin kept as typed (English words, brands): only the word itself
                     if latin_key(khmer) != key:
@@ -56,7 +62,10 @@ class LexiconTrie:
                 continue
             self.exact[key] = [e for _, e in ents]
             self.maxlen = max(self.maxlen, len(key))
-            best_st, best = ents[0]
+            pred = [(st, e) for st, e in ents if (key, e.khmer) not in no_predict]
+            if not pred:
+                continue
+            best_st, best = pred[0]
             for n in range(1, len(key)):
                 h = prefix_heaps[key[:n]]
                 item = (best_st, key, best)
@@ -64,8 +73,8 @@ class LexiconTrie:
                     heapq.heappush(h, item)
                 elif item > h[0]:
                     heapq.heapreplace(h, item)
-            lk = loose_key(key)
-            for st, e in ents[:3]:
+            lk = loose_key(key, loose_level)
+            for st, e in ents[:loose_per_key]:
                 loose[lk].append((st - loose_penalty, e._replace(cost=e.cost + loose_penalty, kind="loose")))
         self.completions = {p: [e for _, _, e in sorted(h, reverse=True)] for p, h in prefix_heaps.items()}
         self.loose = {}
@@ -84,7 +93,7 @@ class LexiconTrie:
         return self.exact.get(s, ())
 
     def lookup_loose(self, s):
-        return self.loose.get(loose_key(s), ())
+        return self.loose.get(loose_key(s, self.loose_level), ())
 
     def complete(self, s):
         return self.completions.get(s, ())

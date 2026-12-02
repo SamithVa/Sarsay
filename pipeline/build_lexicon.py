@@ -1,6 +1,8 @@
 """Build the multi-variant lexicon (spec 5.1) from all romanized/Khmer sources.
 
   python -m pipeline.build_lexicon [--procs 96] [--em-sample 200000] [--em-iters 3]
+  python -m pipeline.build_lexicon --counts-cache data/processed/align_counts.pkl \
+      --min-count 1 --min-p 0.001 --out data/processed/lexicon_x.tsv     # re-prune only (seconds)
 
 Outputs in data/processed/:
   syllables.tsv   syllable  piece  count  logp          (syllable emission table)
@@ -27,6 +29,8 @@ from pipeline import align as A
 RAW = "data/raw"
 OUT = "data/processed"
 MODEL = None
+_MIXED = re.compile(r"[A-Za-z][\u1780-\u17ff]|[\u1780-\u17ff][A-Za-z]")
+PRUNE = dict(min_count=1, min_p=0.0, min_q=0.005, alpha=0.0, out=f"{OUT}/lexicon.tsv")
 
 
 def log(*a):
@@ -154,7 +158,13 @@ def main():
     ap.add_argument("--max-pairs", type=int, default=0)
     ap.add_argument("--counts-cache", default="",
                     help="pickle of final alignment counts; reused if it exists (skips alignment)")
+    ap.add_argument("--min-count", type=int, default=1, help="token pairs seen fewer times are dropped")
+    ap.add_argument("--min-p", type=float, default=0.0, help="min P(latin | khmer) of a token pair")
+    ap.add_argument("--min-q", type=float, default=0.005, help="min P(khmer | latin) of a token pair")
+    ap.add_argument("--alpha", type=float, default=0.0, help="add-alpha smoothing of P(latin | khmer)")
+    ap.add_argument("--out", default=f"{OUT}/lexicon.tsv")
     args = ap.parse_args()
+    PRUNE.update(min_count=args.min_count, min_p=args.min_p, min_q=args.min_q, alpha=args.alpha, out=args.out)
     os.makedirs(OUT, exist_ok=True)
     global MODEL
     random.seed(0)
@@ -227,10 +237,12 @@ def write_outputs(syl_c, tok_c, stats):
         lat_tot[l] += c
     for (l, ks), c in tok_c.items():
         k = "".join(ks)
-        if c < 2 or len(l) > 30:
+        if c < PRUNE["min_count"] or len(l) > 30:
             continue
-        p = c / kh_tot[k]
-        if p < 0.003 or c / lat_tot[l] < 0.02:   # rare reading of this key: alignment noise
+        if _MIXED.search(k):    # Khmer glued to a Latin word ("knhomin" -> ខ្ញុំin): alignment junk
+            continue
+        p = c / (kh_tot[k] + PRUNE["alpha"])     # alpha: rare Khmer forms get no free cost-0 entry
+        if p < PRUNE["min_p"] or c / lat_tot[l] < PRUNE["min_q"]:   # rare reading of this key: alignment noise
             continue
         entries[(l, k)] = [-math.log(p), c, "pair"]
 
@@ -269,14 +281,15 @@ def write_outputs(syl_c, tok_c, stats):
                 entries[key] = [cost, 0, "dict"]
     log(f"dictionary words {len(vocab)}, generated entries {added}")
 
-    with open(f"{OUT}/lexicon.tsv", "w", encoding="utf-8") as f:
+    with open(PRUNE["out"], "w", encoding="utf-8") as f:
         f.write("#latin\tkhmer\tcost\tcount\tsource\n")
         for (l, k), (cost, c, src) in sorted(entries.items()):
             f.write(f"{l}\t{k}\t{cost:.4f}\t{c}\t{src}\n")
     stats["entries"] = len(entries)
     stats["latin_keys"] = len({l for l, _ in entries})
     stats["khmer_forms"] = len({k for _, k in entries})
-    json.dump(stats, open(f"{OUT}/align_stats.json", "w"), indent=1)
+    if PRUNE["out"] == f"{OUT}/lexicon.tsv":
+        json.dump(stats, open(f"{OUT}/align_stats.json", "w"), indent=1)
     log("lexicon entries", stats)
 
 

@@ -16,7 +16,10 @@ UNK_PENALTY = -8.0     # extra cost for a syllable the corpus never showed
 
 
 class NgramLM:
-    def __init__(self, path="data/processed/lm.npz", latin_path="data/processed/latin_words.tsv"):
+    def __init__(self, path=None, latin_path=None):
+        # KH_LM=data/processed/lm_x.npz swaps in another LM (its latin_words_x.tsv alongside)
+        path = path or os.environ.get("KH_LM", "data/processed/lm.npz")
+        latin_path = latin_path or path.replace("lm", "latin_words", 1).replace(".npz", ".tsv")
         z = np.load(path, allow_pickle=True)
         self.vocab = list(z["vocab"])
         self.ids = {s: i for i, s in enumerate(self.vocab)}

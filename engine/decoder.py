@@ -27,7 +27,8 @@ Hyp = namedtuple("Hyp", "score state prev entry")
 
 DEFAULTS = dict(beam=10, lm_w=1.0, lam_v=1.0, lam_s=1.5, pass_cost=3.0, pass_char=2.0,
                 loose_penalty=2.5, lat_penalty=0.0, prefix_penalty=1.5, cap_bonus=3.0,
-                rr_k=20, rr_w=0.0, rr_a=0.0, rr_beam=10)
+                rr_k=20, rr_w=0.0, rr_a=0.0, rr_beam=10, loose_level=1, loose_per_key=3, loose_always=0,
+                prefix_char=0.3)
 
 PARAMS_FILE = "data/processed/decoder_params.json"   # written by pipeline.tune
 if os.path.exists(PARAMS_FILE):
@@ -54,9 +55,12 @@ class Decoder:
         self.p = dict(DEFAULTS, **params)
         self.lm = lm or NgramLM()
         self.trie = trie or LexiconTrie(self.lm, loose_penalty=self.p["loose_penalty"], lat_penalty=self.p["lat_penalty"],
+                                        loose_level=int(self.p["loose_level"]),
+                                        loose_per_key=int(self.p["loose_per_key"]),
                                         extra_words=load_extra_words())
         self.lat = Lattice(self.trie, self.lm, pass_cost=self.p["pass_cost"], pass_char=self.p["pass_char"],
-                           cap_bonus=self.p["cap_bonus"])
+                           cap_bonus=self.p["cap_bonus"],
+                           loose_always=bool(self.p["loose_always"]))
         self.reranker = None          # engine.nlm.CharLM, see set_reranker / rerank
         self.beam = self.p["beam"]
         self.reset()
@@ -138,7 +142,7 @@ class Decoder:
             return []
         hyps = self.beams[-1]
         if with_prefix:
-            pe = self.lat.prefix_edges(self.p["prefix_penalty"])
+            pe = self.lat.prefix_edges(self.p["prefix_penalty"], prefix_char=self.p["prefix_char"])
             if pe:
                 hyps = self._expand(pe, extra=hyps)
         scored = []

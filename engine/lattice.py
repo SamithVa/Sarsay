@@ -24,7 +24,9 @@ NUM_JOIN = set(".,:/")
 
 
 class Lattice:
-    def __init__(self, trie, lm, pass_cost=8.0, pass_char=3.0, loose=True, max_pass=14, cap_bonus=3.0):
+    def __init__(self, trie, lm, pass_cost=8.0, pass_char=3.0, loose=True, max_pass=14, cap_bonus=3.0,
+                 loose_always=False):
+        self.loose_always = loose_always
         self.trie, self.lm = trie, lm
         self.pass_cost, self.pass_char, self.loose, self.max_pass = pass_cost, pass_char, loose, max_pass
         self.cap_bonus = cap_bonus
@@ -71,9 +73,11 @@ class Lattice:
                     if e.khmer[0].isascii():      # Latin word: keep it as typed
                         e = e._replace(khmer=self.text[i:N])
                     edges.append((i, e))
-                if self.loose and not hits and N - i >= 2:
+                if self.loose and N - i >= 2 and (not hits or self.loose_always and N - i >= 3):
+                    have = {e.khmer for e in hits}
                     for e in self.trie.lookup_loose(sub):
-                        edges.append((i, e))
+                        if e.khmer not in have:
+                            edges.append((i, e))
             # raw Latin passthrough (English words, names, anything unmatched)
             for i in range(N - 1, max(-1, N - 1 - self.max_pass), -1):
                 if not s[i].isalpha():
@@ -93,8 +97,9 @@ class Lattice:
             edges.append((N - 1, Entry(self.text[N - 1], self.pass_cost, (LAT,), c, "pass")))
         self.edges_in.append(edges)
 
-    def prefix_edges(self, prefix_penalty=1.5, min_len=1):
-        """Edges i -> N that complete a partially typed key at the end of the buffer."""
+    def prefix_edges(self, prefix_penalty=1.5, min_len=1, prefix_char=0.0):
+        """Edges i -> N that complete a partially typed key at the end of the buffer.
+        Each predicted (not yet typed) letter costs prefix_char."""
         s, N, out = self.s, len(self.s), []
         if not s or not s[-1].isalpha():
             return out
@@ -105,5 +110,6 @@ class Lattice:
             if len(sub) < min_len:
                 continue
             for e in self.trie.complete(sub):
-                out.append((i, e._replace(cost=e.cost + prefix_penalty, kind="prefix")))
+                extra = prefix_penalty + prefix_char * (len(e.key) - len(sub))
+                out.append((i, e._replace(cost=e.cost + extra, kind="prefix")))
         return out

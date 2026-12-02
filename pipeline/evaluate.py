@@ -109,7 +109,7 @@ def main():
     ap.add_argument("--tag", default="")
     args = ap.parse_args()
     params = {k: float(v) for k, v in (x.split("=") for x in args.set)}
-    for k in ("beam",):
+    for k in ("beam", "loose_level", "loose_per_key"):
         if k in params:
             params[k] = int(params[k])
     DEC = Decoder(**params)

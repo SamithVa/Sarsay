@@ -102,6 +102,7 @@ def main():
         s = "\n" + "\n".join(texts) + "\n"
         arr = np.fromiter((stoi.get(c, 1) for c in s), dtype=np.uint16, count=len(s))
         arr.tofile(f"{OUT}/indomain.bin")
+        open(f"{OUT}/indomain.txt", "w", encoding="utf-8").write("\n".join(texts) + "\n")
         log(f"indomain: {len(texts)} unique lines, {len(arr)} tokens, {int((arr == 1).sum())} unk")
         return
     cnt = Counter()

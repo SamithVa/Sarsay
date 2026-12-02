@@ -1,6 +1,10 @@
 """Segment the Khmer corpus into syllables and train an interpolated Kneser-Ney n-gram LM.
 
   python -m pipeline.train_lm [--order 4] [--procs 64] [--max-lines 0]
+  python -m pipeline.train_lm --extra data/processed/nlm/indomain.txt --extra-times 3
+
+--extra adds an in-domain text file (the chat-like samdei Khmer from pipeline.prep_nlm
+--indomain, bench / dev sentences removed), counted --extra-times times.
 
 Units are Khmer syllables (engine.normalizer.syllables), so any Khmer string the
 lattice proposes can be scored the same way no matter how it was segmented.
@@ -90,6 +94,9 @@ def merge(parts):
     return u, np.bincount(inv, weights=cnts).astype(np.int64)
 
 
+EXTRA, EXTRA_TIMES = "", 0
+
+
 def read_chunks(n_max, size=5000):
     buf = []
     with open(CORPUS, encoding="utf-8", errors="ignore") as f:
@@ -99,6 +106,12 @@ def read_chunks(n_max, size=5000):
             buf.append(line)
             if len(buf) == size:
                 yield buf; buf = []
+    for _ in range(EXTRA_TIMES if EXTRA else 0):
+        with open(EXTRA, encoding="utf-8") as f:
+            for line in f:
+                buf.append(line)
+                if len(buf) == size:
+                    yield buf; buf = []
     if buf:
         yield buf
 
@@ -113,13 +126,13 @@ def _count_latin(lines):
     return c
 
 
-def latin_words(procs, max_lines, min_count=3):
+def latin_words(procs, max_lines, min_count=3, out="data/processed/latin_words.tsv"):
     """P(word | <lat>): how often each Latin word shows up inside Khmer text."""
     total = Counter()
     with Pool(procs) as pool:
         for c in pool.imap_unordered(_count_latin, read_chunks(max_lines)):
             total.update(c)
-    path = "data/processed/latin_words.tsv"
+    path = out
     with open(path, "w", encoding="utf-8") as f:
         f.write(f"#total\t{sum(total.values())}\n")
         for w, c in total.most_common():
@@ -130,7 +143,7 @@ def latin_words(procs, max_lines, min_count=3):
 
 
 def main():
-    global VOCAB, ORDER
+    global VOCAB, ORDER, OUT, EXTRA, EXTRA_TIMES
     ap = argparse.ArgumentParser()
     ap.add_argument("--order", type=int, default=4)
     ap.add_argument("--procs", type=int, default=64)
@@ -139,9 +152,13 @@ def main():
     ap.add_argument("--prune", type=int, nargs="*", default=[0, 0, 1, 1],
                     help="drop n-grams of order i with raw count <= prune[i-1]")
     ap.add_argument("--latin-only", action="store_true", help="only (re)count Latin words")
+    ap.add_argument("--extra", default="", help="in-domain text file added to the corpus")
+    ap.add_argument("--extra-times", type=int, default=1)
+    ap.add_argument("--out", default=OUT)
     args = ap.parse_args()
     ORDER = args.order
-    latin_words(args.procs, args.max_lines)
+    OUT, EXTRA, EXTRA_TIMES = args.out, args.extra, args.extra_times
+    latin_words(args.procs, args.max_lines, out=OUT.replace("lm", "latin_words", 1).replace(".npz", ".tsv"))
     if args.latin_only:
         return
     assert ORDER * BITS <= 64

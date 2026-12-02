@@ -47,12 +47,15 @@ Then add it in **System Settings → Keyboard → Text Input → Edit… → + �
 | Engine | Character error rate | Size | ms / key |
 |---|---|---|---|
 | Mac keyboard (Rust) | 0.073 | 21.5 MB | 0.3 |
-| Python | 0.076 | 391 MB | 2.6 |
-| Python + neural reranker | 0.074 | + 25M params | 12.7 (GPU) |
+| Python | 0.068 | 467 MB | 3.4 |
+| Python + neural reranker | 0.065 | + 25M params | 15.4 (GPU) |
+
+The Rust row is for the model exported before the Phase 4 lexicon and LM; it needs a re-export
+to pick them up. ms / key is p95.
 
 ## Learn more
 
-- [How it works and how to rebuild the data](docs/engine.md)
+- [How it works and how to rebuild the data](docs/engine.md) · [Error analysis and candidate generation](docs/candidates.md)
 - [Mac keyboard](macos/README.md) · [Rust engine and model sizes](engine-rs/README.md) · [Neural reranker](docs/reranker.md)
 - [Web playground](docs/engine.md#command-line-and-web-playground) · [Original design](docs/design.md)
 

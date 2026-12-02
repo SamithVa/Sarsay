@@ -144,10 +144,26 @@ _LOOSE = [("kh", "k"), ("ph", "p"), ("th", "t"), ("ch", "j"), ("gn", "nh"), ("ny
           ("x", "s")]
 
 
-def loose_key(s: str) -> str:
-    """Phonetically collapsed key for the fallback index (spec 5.2)."""
+# level 2: more of the spellings people invent for the same sound
+_LOOSE2 = [("y", "i"), ("gh", "k"), ("dh", "d"), ("bh", "b"), ("ue", "u"), ("ua", "u"), ("uo", "u"), ("oa", "o"),
+           ("oe", "e"), ("eu", "e"), ("ia", "e"), ("ie", "e"), ("ai", "e"), ("ao", "o"), ("au", "o")]
+_R_AFTER_VOWEL = re.compile(r"(?<=[aeiou])r(?![aeiou])")
+_H_AFTER_VOWEL = re.compile(r"(?<=[aeiou])h(?![aeiou])")
+
+
+def loose_key(s: str, level: int = 1) -> str:
+    """Phonetically collapsed key for the fallback index (spec 5.2).
+    level 2 also merges vowel digraphs, drops r / h after a vowel (kar = ka, ah = a);
+    level 3 also reduces every vowel run to one vowel (chom = cham)."""
     s = latin_key(s)
     s = re.sub(r"(.)\1+", r"\1", s)
-    for a, b in _LOOSE:
-        s = s.replace(a, b)
+    if level >= 2:
+        for x, y in _LOOSE2:
+            s = s.replace(x, y)
+        s = _R_AFTER_VOWEL.sub("", s)
+        s = _H_AFTER_VOWEL.sub("", s)
+    for x, y in _LOOSE:
+        s = s.replace(x, y)
+    if level >= 3:                      # consonant skeleton: every vowel run -> a
+        s = re.sub(r"[aeiou]+", "a", s)
     return re.sub(r"(.)\1+", r"\1", s)

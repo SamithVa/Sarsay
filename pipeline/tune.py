@@ -20,7 +20,7 @@ GRID = {
     "pass_char": [0.0, 2.0, 4.0],
     "cap_bonus": [0.0, 3.0, 6.0],
 }
-TRIE_PARAMS = {"loose_penalty"}       # baked into the trie: needs a rebuild
+TRIE_PARAMS = {"loose_penalty", "loose_level", "loose_per_key"}       # baked into the trie: needs a rebuild
 DEC = None
 
 
