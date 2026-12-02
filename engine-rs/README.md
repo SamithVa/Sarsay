@@ -25,7 +25,7 @@ changed tail. `context` is accepted but not used yet (the Python n-gram path ign
 # on the server, in kh-pinyin/
 .venv/bin/python -m pipeline.export_native --tag p3e7 --theta 3e-7 --qbits 8
 # on the Mac
-scp wanshan@10.103.11.97:/data1/wanshan/llm/kh-pinyin/data/processed/native/sarsay_p3e7.bin engine-rs/model/sarsay.bin
+scp <server>:<repo>/data/processed/native/sarsay_p3e7.bin engine-rs/model/sarsay.bin
 ```
 
 The exporter prunes the 4-gram LM (relative-entropy criterion, prefixes of kept n-grams
