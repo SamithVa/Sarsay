@@ -1,0 +1,721 @@
+{
+ "full": {
+  "model_mb": 217.5,
+  "ngrams": [
+   29980,
+   2127934,
+   6499903,
+   13833518
+  ],
+  "theta": 0.0,
+  "qbits": 0,
+  "order": 4,
+  "sections_mb": {
+   "params": 0.0,
+   "vocab": 0.47,
+   "lm": 204.15,
+   "ex": 6.42,
+   "lo": 3.57,
+   "cp": 0.06,
+   "items": 1.29,
+   "lw": 1.58,
+   "punct": 0.0
+  },
+  "spaced": {
+   "n": 2094,
+   "cer": 0.0679,
+   "exact": 0.2665,
+   "top5": 0.2827,
+   "key_ms_p50": 0.097,
+   "key_ms_p95": 0.193,
+   "key_ms_max": 100.244
+  },
+  "spaced_all": {
+   "n": 2155,
+   "cer": 0.068,
+   "exact": 0.2784,
+   "top5": 0.3007,
+   "key_ms_p50": 0.097,
+   "key_ms_p95": 0.193,
+   "key_ms_max": 100.244
+  },
+  "load_ms": 225.8,
+  "nospace": {
+   "n": 2094,
+   "cer": 0.0706,
+   "exact": 0.2612,
+   "top5": 0.2798,
+   "key_ms_p50": 0.264,
+   "key_ms_p95": 0.428,
+   "key_ms_max": 175.085
+  },
+  "nospace_all": {
+   "n": 2155,
+   "cer": 0.0708,
+   "exact": 0.2733,
+   "top5": 0.2979,
+   "key_ms_p50": 0.264,
+   "key_ms_p95": 0.428,
+   "key_ms_max": 175.085
+  }
+ },
+ "p3e7": {
+  "model_mb": 21.5,
+  "ngrams": [
+   29980,
+   334360,
+   374087,
+   642885
+  ],
+  "theta": 3e-07,
+  "qbits": 8,
+  "order": 4,
+  "sections_mb": {
+   "params": 0.0,
+   "vocab": 0.47,
+   "lm": 8.08,
+   "ex": 6.42,
+   "lo": 3.57,
+   "cp": 0.06,
+   "items": 1.29,
+   "lw": 1.58,
+   "punct": 0.0
+  },
+  "spaced": {
+   "n": 2094,
+   "cer": 0.0692,
+   "exact": 0.2545,
+   "top5": 0.2732,
+   "key_ms_p50": 0.079,
+   "key_ms_p95": 0.148,
+   "key_ms_max": 0.988
+  },
+  "spaced_all": {
+   "n": 2155,
+   "cer": 0.0693,
+   "exact": 0.2673,
+   "top5": 0.2914,
+   "key_ms_p50": 0.079,
+   "key_ms_p95": 0.148,
+   "key_ms_max": 0.988
+  },
+  "load_ms": 20.2,
+  "nospace": {
+   "n": 2094,
+   "cer": 0.0726,
+   "exact": 0.2512,
+   "top5": 0.2765,
+   "key_ms_p50": 0.207,
+   "key_ms_p95": 0.297,
+   "key_ms_max": 12.545
+  },
+  "nospace_all": {
+   "n": 2155,
+   "cer": 0.0727,
+   "exact": 0.264,
+   "top5": 0.2947,
+   "key_ms_p50": 0.207,
+   "key_ms_p95": 0.297,
+   "key_ms_max": 12.545
+  }
+ },
+ "p1e7": {
+  "model_mb": 28.1,
+  "ngrams": [
+   29980,
+   654478,
+   754748,
+   992400
+  ],
+  "theta": 1e-07,
+  "qbits": 8,
+  "order": 4,
+  "sections_mb": {
+   "params": 0.0,
+   "vocab": 0.47,
+   "lm": 14.74,
+   "ex": 6.42,
+   "lo": 3.57,
+   "cp": 0.06,
+   "items": 1.29,
+   "lw": 1.58,
+   "punct": 0.0
+  },
+  "spaced": {
+   "n": 2094,
+   "cer": 0.0699,
+   "exact": 0.2545,
+   "top5": 0.2746,
+   "key_ms_p50": 0.093,
+   "key_ms_p95": 0.218,
+   "key_ms_max": 50.55
+  },
+  "spaced_all": {
+   "n": 2155,
+   "cer": 0.07,
+   "exact": 0.2682,
+   "top5": 0.2928,
+   "key_ms_p50": 0.093,
+   "key_ms_p95": 0.218,
+   "key_ms_max": 50.55
+  },
+  "load_ms": 12.9,
+  "nospace": {
+   "n": 2094,
+   "cer": 0.0717,
+   "exact": 0.2512,
+   "top5": 0.2732,
+   "key_ms_p50": 0.234,
+   "key_ms_p95": 0.373,
+   "key_ms_max": 74.878
+  },
+  "nospace_all": {
+   "n": 2155,
+   "cer": 0.0718,
+   "exact": 0.2645,
+   "top5": 0.2914,
+   "key_ms_p50": 0.234,
+   "key_ms_p95": 0.373,
+   "key_ms_max": 74.878
+  }
+ },
+ "p3e8": {
+  "model_mb": 41.4,
+  "ngrams": [
+   29980,
+   1107018,
+   1613695,
+   1917971
+  ],
+  "theta": 3e-08,
+  "qbits": 8,
+  "order": 4,
+  "sections_mb": {
+   "params": 0.0,
+   "vocab": 0.47,
+   "lm": 28.01,
+   "ex": 6.42,
+   "lo": 3.57,
+   "cp": 0.06,
+   "items": 1.29,
+   "lw": 1.58,
+   "punct": 0.0
+  },
+  "spaced": {
+   "n": 2094,
+   "cer": 0.0687,
+   "exact": 0.2603,
+   "top5": 0.2841,
+   "key_ms_p50": 0.092,
+   "key_ms_p95": 0.183,
+   "key_ms_max": 48.839
+  },
+  "spaced_all": {
+   "n": 2155,
+   "cer": 0.0688,
+   "exact": 0.2729,
+   "top5": 0.3021,
+   "key_ms_p50": 0.092,
+   "key_ms_p95": 0.183,
+   "key_ms_max": 48.839
+  },
+  "load_ms": 22.2,
+  "nospace": {
+   "n": 2094,
+   "cer": 0.0716,
+   "exact": 0.2564,
+   "top5": 0.2803,
+   "key_ms_p50": 0.238,
+   "key_ms_p95": 0.354,
+   "key_ms_max": 50.153
+  },
+  "nospace_all": {
+   "n": 2155,
+   "cer": 0.0716,
+   "exact": 0.2696,
+   "top5": 0.2984,
+   "key_ms_p50": 0.238,
+   "key_ms_p95": 0.354,
+   "key_ms_max": 50.153
+  }
+ },
+ "p1e8": {
+  "model_mb": 59.9,
+  "ngrams": [
+   29980,
+   1605495,
+   2785195,
+   3622180
+  ],
+  "theta": 1e-08,
+  "qbits": 8,
+  "order": 4,
+  "sections_mb": {
+   "params": 0.0,
+   "vocab": 0.47,
+   "lm": 46.48,
+   "ex": 6.42,
+   "lo": 3.57,
+   "cp": 0.06,
+   "items": 1.29,
+   "lw": 1.58,
+   "punct": 0.0
+  },
+  "spaced": {
+   "n": 2094,
+   "cer": 0.068,
+   "exact": 0.2703,
+   "top5": 0.2904,
+   "key_ms_p50": 0.091,
+   "key_ms_p95": 0.174,
+   "key_ms_max": 1.88
+  },
+  "spaced_all": {
+   "n": 2155,
+   "cer": 0.0681,
+   "exact": 0.2831,
+   "top5": 0.3081,
+   "key_ms_p50": 0.091,
+   "key_ms_p95": 0.174,
+   "key_ms_max": 1.88
+  },
+  "load_ms": 40.2,
+  "nospace": {
+   "n": 2094,
+   "cer": 0.071,
+   "exact": 0.266,
+   "top5": 0.2913,
+   "key_ms_p50": 0.231,
+   "key_ms_p95": 0.329,
+   "key_ms_max": 14.454
+  },
+  "nospace_all": {
+   "n": 2155,
+   "cer": 0.0711,
+   "exact": 0.2789,
+   "top5": 0.309,
+   "key_ms_p50": 0.231,
+   "key_ms_p95": 0.329,
+   "key_ms_max": 14.454
+  }
+ },
+ "p3e9": {
+  "model_mb": 81.2,
+  "ngrams": [
+   29980,
+   1958522,
+   4096900,
+   6302739
+  ],
+  "theta": 3e-09,
+  "qbits": 8,
+  "order": 4,
+  "sections_mb": {
+   "params": 0.0,
+   "vocab": 0.47,
+   "lm": 67.84,
+   "ex": 6.42,
+   "lo": 3.57,
+   "cp": 0.06,
+   "items": 1.29,
+   "lw": 1.58,
+   "punct": 0.0
+  },
+  "spaced": {
+   "n": 2094,
+   "cer": 0.0675,
+   "exact": 0.2708,
+   "top5": 0.287,
+   "key_ms_p50": 0.095,
+   "key_ms_p95": 0.188,
+   "key_ms_max": 38.966
+  },
+  "spaced_all": {
+   "n": 2155,
+   "cer": 0.0676,
+   "exact": 0.2835,
+   "top5": 0.3049,
+   "key_ms_p50": 0.095,
+   "key_ms_p95": 0.188,
+   "key_ms_max": 38.966
+  },
+  "load_ms": 55.4,
+  "nospace": {
+   "n": 2094,
+   "cer": 0.0704,
+   "exact": 0.2617,
+   "top5": 0.2841,
+   "key_ms_p50": 0.243,
+   "key_ms_p95": 0.361,
+   "key_ms_max": 185.446
+  },
+  "nospace_all": {
+   "n": 2155,
+   "cer": 0.0705,
+   "exact": 0.2747,
+   "top5": 0.3021,
+   "key_ms_p50": 0.243,
+   "key_ms_p95": 0.361,
+   "key_ms_max": 185.446
+  }
+ },
+ "p1e9": {
+  "model_mb": 96.9,
+  "ngrams": [
+   29980,
+   2073577,
+   4998417,
+   8805518
+  ],
+  "theta": 1e-09,
+  "qbits": 8,
+  "order": 4,
+  "sections_mb": {
+   "params": 0.0,
+   "vocab": 0.47,
+   "lm": 83.48,
+   "ex": 6.42,
+   "lo": 3.57,
+   "cp": 0.06,
+   "items": 1.29,
+   "lw": 1.58,
+   "punct": 0.0
+  },
+  "spaced": {
+   "n": 2094,
+   "cer": 0.0678,
+   "exact": 0.2631,
+   "top5": 0.2789,
+   "key_ms_p50": 0.095,
+   "key_ms_p95": 0.189,
+   "key_ms_max": 88.913
+  },
+  "spaced_all": {
+   "n": 2155,
+   "cer": 0.0679,
+   "exact": 0.2756,
+   "top5": 0.297,
+   "key_ms_p50": 0.095,
+   "key_ms_p95": 0.189,
+   "key_ms_max": 88.913
+  },
+  "load_ms": 64.0,
+  "nospace": {
+   "n": 2094,
+   "cer": 0.0705,
+   "exact": 0.2579,
+   "top5": 0.2784,
+   "key_ms_p50": 0.238,
+   "key_ms_p95": 0.343,
+   "key_ms_max": 199.522
+  },
+  "nospace_all": {
+   "n": 2155,
+   "cer": 0.0706,
+   "exact": 0.2705,
+   "top5": 0.2965,
+   "key_ms_p50": 0.238,
+   "key_ms_p95": 0.343,
+   "key_ms_max": 199.522
+  }
+ },
+ "p1e8f": {
+  "model_mb": 96.9,
+  "ngrams": [
+   29980,
+   1605495,
+   2785195,
+   3622180
+  ],
+  "theta": 1e-08,
+  "qbits": 0,
+  "order": 4,
+  "sections_mb": {
+   "params": 0.0,
+   "vocab": 0.47,
+   "lm": 83.56,
+   "ex": 6.42,
+   "lo": 3.57,
+   "cp": 0.06,
+   "items": 1.29,
+   "lw": 1.58,
+   "punct": 0.0
+  },
+  "spaced": {
+   "n": 2094,
+   "cer": 0.0678,
+   "exact": 0.2708,
+   "top5": 0.2913,
+   "key_ms_p50": 0.096,
+   "key_ms_p95": 0.192,
+   "key_ms_max": 70.873
+  },
+  "spaced_all": {
+   "n": 2155,
+   "cer": 0.0679,
+   "exact": 0.2835,
+   "top5": 0.309,
+   "key_ms_p50": 0.096,
+   "key_ms_p95": 0.192,
+   "key_ms_max": 70.873
+  },
+  "load_ms": 94.2,
+  "nospace": {
+   "n": 2094,
+   "cer": 0.0711,
+   "exact": 0.267,
+   "top5": 0.2923,
+   "key_ms_p50": 0.234,
+   "key_ms_p95": 0.336,
+   "key_ms_max": 25.309
+  },
+  "nospace_all": {
+   "n": 2155,
+   "cer": 0.0712,
+   "exact": 0.2794,
+   "top5": 0.31,
+   "key_ms_p50": 0.233,
+   "key_ms_p95": 0.336,
+   "key_ms_max": 25.309
+  }
+ },
+ "q8": {
+  "model_mb": 124.2,
+  "ngrams": [
+   29980,
+   2127934,
+   6499903,
+   13833518
+  ],
+  "theta": 0.0,
+  "qbits": 8,
+  "order": 4,
+  "sections_mb": {
+   "params": 0.0,
+   "vocab": 0.47,
+   "lm": 110.83,
+   "ex": 6.42,
+   "lo": 3.57,
+   "cp": 0.06,
+   "items": 1.29,
+   "lw": 1.58,
+   "punct": 0.0
+  },
+  "spaced": {
+   "n": 2094,
+   "cer": 0.0677,
+   "exact": 0.2679,
+   "top5": 0.2837,
+   "key_ms_p50": 0.097,
+   "key_ms_p95": 0.191,
+   "key_ms_max": 226.215
+  },
+  "spaced_all": {
+   "n": 2155,
+   "cer": 0.0678,
+   "exact": 0.2794,
+   "top5": 0.3021,
+   "key_ms_p50": 0.097,
+   "key_ms_p95": 0.191,
+   "key_ms_max": 226.215
+  },
+  "load_ms": 104.6,
+  "nospace": {
+   "n": 2094,
+   "cer": 0.0706,
+   "exact": 0.2627,
+   "top5": 0.2822,
+   "key_ms_p50": 0.241,
+   "key_ms_p95": 0.349,
+   "key_ms_max": 89.518
+  },
+  "nospace_all": {
+   "n": 2155,
+   "cer": 0.0707,
+   "exact": 0.2742,
+   "top5": 0.3007,
+   "key_ms_p50": 0.241,
+   "key_ms_p95": 0.349,
+   "key_ms_max": 89.518
+  }
+ },
+ "p1e6": {
+  "model_mb": 17.1,
+  "ngrams": [
+   29980,
+   145554,
+   157621,
+   261851
+  ],
+  "theta": 1e-06,
+  "qbits": 8,
+  "order": 4,
+  "sections_mb": {
+   "params": 0.0,
+   "vocab": 0.47,
+   "lm": 3.7,
+   "ex": 6.42,
+   "lo": 3.57,
+   "cp": 0.06,
+   "items": 1.29,
+   "lw": 1.58,
+   "punct": 0.0
+  },
+  "spaced": {
+   "n": 2094,
+   "cer": 0.0691,
+   "exact": 0.2326,
+   "top5": 0.2622,
+   "key_ms_p50": 0.074,
+   "key_ms_p95": 0.139,
+   "key_ms_max": 0.712
+  },
+  "spaced_all": {
+   "n": 2155,
+   "cer": 0.0692,
+   "exact": 0.2473,
+   "top5": 0.2807,
+   "key_ms_p50": 0.074,
+   "key_ms_p95": 0.139,
+   "key_ms_max": 0.712
+  },
+  "load_ms": 8.3,
+  "nospace": {
+   "n": 2094,
+   "cer": 0.0759,
+   "exact": 0.224,
+   "top5": 0.2555,
+   "key_ms_p50": 0.198,
+   "key_ms_p95": 0.284,
+   "key_ms_max": 2.459
+  },
+  "nospace_all": {
+   "n": 2155,
+   "cer": 0.0759,
+   "exact": 0.239,
+   "top5": 0.2742,
+   "key_ms_p50": 0.197,
+   "key_ms_p95": 0.284,
+   "key_ms_max": 2.459
+  }
+ },
+ "p3e6": {
+  "model_mb": 15.2,
+  "ngrams": [
+   29980,
+   59113,
+   66141,
+   96400
+  ],
+  "theta": 3e-06,
+  "qbits": 8,
+  "order": 4,
+  "sections_mb": {
+   "params": 0.0,
+   "vocab": 0.47,
+   "lm": 1.8,
+   "ex": 6.42,
+   "lo": 3.57,
+   "cp": 0.06,
+   "items": 1.29,
+   "lw": 1.58,
+   "punct": 0.0
+  },
+  "spaced": {
+   "n": 2094,
+   "cer": 0.0779,
+   "exact": 0.1896,
+   "top5": 0.2254,
+   "key_ms_p50": 0.073,
+   "key_ms_p95": 0.141,
+   "key_ms_max": 44.31
+  },
+  "spaced_all": {
+   "n": 2155,
+   "cer": 0.0779,
+   "exact": 0.2056,
+   "top5": 0.2455,
+   "key_ms_p50": 0.073,
+   "key_ms_p95": 0.141,
+   "key_ms_max": 44.31
+  },
+  "load_ms": 9.8,
+  "nospace": {
+   "n": 2094,
+   "cer": 0.0857,
+   "exact": 0.1843,
+   "top5": 0.2192,
+   "key_ms_p50": 0.196,
+   "key_ms_p95": 0.289,
+   "key_ms_max": 95.253
+  },
+  "nospace_all": {
+   "n": 2155,
+   "cer": 0.0858,
+   "exact": 0.2005,
+   "top5": 0.2394,
+   "key_ms_p50": 0.196,
+   "key_ms_p95": 0.289,
+   "key_ms_max": 95.253
+  }
+ },
+ "p1e6o3": {
+  "model_mb": 15.5,
+  "ngrams": [
+   29980,
+   145523,
+   151939
+  ],
+  "theta": 1e-06,
+  "qbits": 8,
+  "order": 3,
+  "sections_mb": {
+   "params": 0.0,
+   "vocab": 0.47,
+   "lm": 2.11,
+   "ex": 6.42,
+   "lo": 3.57,
+   "cp": 0.06,
+   "items": 1.29,
+   "lw": 1.58,
+   "punct": 0.0
+  },
+  "spaced": {
+   "n": 2094,
+   "cer": 0.0701,
+   "exact": 0.2202,
+   "top5": 0.2397,
+   "key_ms_p50": 0.067,
+   "key_ms_p95": 0.121,
+   "key_ms_max": 1.952
+  },
+  "spaced_all": {
+   "n": 2155,
+   "cer": 0.0702,
+   "exact": 0.2362,
+   "top5": 0.2585,
+   "key_ms_p50": 0.067,
+   "key_ms_p95": 0.121,
+   "key_ms_max": 1.952
+  },
+  "load_ms": 7.9,
+  "nospace": {
+   "n": 2094,
+   "cer": 0.0779,
+   "exact": 0.2106,
+   "top5": 0.2316,
+   "key_ms_p50": 0.185,
+   "key_ms_p95": 0.276,
+   "key_ms_max": 195.136
+  },
+  "nospace_all": {
+   "n": 2155,
+   "cer": 0.0779,
+   "exact": 0.2269,
+   "top5": 0.2506,
+   "key_ms_p50": 0.184,
+   "key_ms_p95": 0.276,
+   "key_ms_max": 195.136
+  }
+ }
+}

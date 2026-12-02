@@ -1,0 +1,15 @@
+[package]
+name = "sarsay-engine"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Sarsay Khmer phonetic input engine: lattice + syllable n-gram LM, no dependencies"
+
+[lib]
+name = "sarsay"
+crate-type = ["rlib", "staticlib"]
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
