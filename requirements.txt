@@ -1,0 +1,8 @@
+# Python 3.8+. Engine + pipeline + web playground.
+numpy>=1.24
+pandas>=2.0
+pyarrow>=12
+fastapi>=0.110
+uvicorn>=0.30
+pydantic>=2
+huggingface_hub>=0.20   # only for downloading datasets

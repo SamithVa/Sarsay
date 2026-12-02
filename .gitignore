@@ -1,0 +1,29 @@
+# Environment
+.venv/
+.cache/
+__pycache__/
+*.pyc
+.env
+*.env
+*.key
+*.pem
+.git-credentials
+
+# Data: raw downloads are fetched by the pipeline; large processed artifacts are rebuilt
+data/raw/
+data/processed/*
+!data/processed/decoder_params.json
+!data/processed/align_stats.json
+
+# Model weights and large binaries
+*.npz
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+
+# Run outputs
+logs/
+results/*
+!results/bench_report.json
