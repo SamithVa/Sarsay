@@ -27,3 +27,5 @@ data/processed/*
 logs/
 results/*
 !results/bench_report.json
+!results/bench_rerank_report.json
+!results/latency_*.json

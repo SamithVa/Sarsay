@@ -9,6 +9,7 @@ only scores edges that end at the new node.
   python -m engine.decoder knhomjongtovphsar
   python -m engine.decoder --keystrokes knhomjongtov
   python -m engine.decoder -i            # type lines, see candidates
+  python -m engine.decoder --rerank base_ft --device cuda knhomjongtovphsar   # + neural reranker
 """
 import argparse
 import gc
@@ -26,7 +27,7 @@ Hyp = namedtuple("Hyp", "score state prev entry")
 
 DEFAULTS = dict(beam=10, lm_w=1.0, lam_v=1.0, lam_s=1.5, pass_cost=3.0, pass_char=2.0,
                 loose_penalty=2.5, lat_penalty=0.0, prefix_penalty=1.5, cap_bonus=3.0,
-                rr_k=20, rr_w=0.0, rr_a=0.0)
+                rr_k=20, rr_w=0.0, rr_a=0.0, rr_beam=10)
 
 PARAMS_FILE = "data/processed/decoder_params.json"   # written by pipeline.tune
 if os.path.exists(PARAMS_FILE):
@@ -57,6 +58,7 @@ class Decoder:
         self.lat = Lattice(self.trie, self.lm, pass_cost=self.p["pass_cost"], pass_char=self.p["pass_char"],
                            cap_bonus=self.p["cap_bonus"])
         self.reranker = None          # engine.nlm.CharLM, see set_reranker / rerank
+        self.beam = self.p["beam"]
         self.reset()
         # millions of long-lived lexicon/LM objects: keep them out of cyclic GC
         # passes, which otherwise stall a keystroke for hundreds of ms
@@ -105,7 +107,7 @@ class Decoder:
             if old is None or h.score > old.score:
                 best[h.state] = h
         out = sorted(best.values(), key=lambda h: -h.score)
-        return out[:p["beam"]]
+        return out[:self.beam]
 
     # ---------------------------------------------------------------- output
     @staticmethod
@@ -178,7 +180,11 @@ class Decoder:
         return [(t, sc) for t, sc, _ in self.nbest(n, eos, with_prefix)]
 
     def set_reranker(self, lm):
+        """Attach (or detach with None) the neural reranker.  With one attached the
+        search keeps rr_beam hypotheses per node so the top-K list is longer;
+        call reset() / set_text() afterwards."""
         self.reranker = lm
+        self.beam = int(self.p.get("rr_beam", self.p["beam"])) if lm is not None else self.p["beam"]
 
     def prefix_candidates(self, n=6, exclude=()):
         """Word / phrase candidates that start at node 0 (commit piece by piece).
@@ -214,9 +220,14 @@ def main():
     ap.add_argument("text", nargs="*")
     ap.add_argument("-i", "--interactive", action="store_true")
     ap.add_argument("--keystrokes", action="store_true", help="show candidates after every key")
+    ap.add_argument("--rerank", default="", help="neural reranker, data/processed/nlm/<name>.pt")
+    ap.add_argument("--device", default="cuda")
     args = ap.parse_args()
     t0 = time.time()
     dec = Decoder()
+    if args.rerank:
+        from engine.nlm import CharLM
+        dec.set_reranker(CharLM.load(f"data/processed/nlm/{args.rerank}.pt", device=args.device))
     print(f"loaded in {time.time() - t0:.1f}s  ({len(dec.trie.exact)} keys, LM vocab {len(dec.lm.vocab)})",
           file=sys.stderr)
 

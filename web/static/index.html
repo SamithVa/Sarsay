@@ -246,7 +246,7 @@ function decode() {
   const my = ++seq, text = buffer;
   if (!text) { cands = []; candsFor = ""; render(); return Promise.resolve(); }
   return fetch("api/decode", { method: "POST", headers: {"Content-Type": "application/json"},
-                               body: JSON.stringify({ text }) })
+                               body: JSON.stringify({ text, context: committed.slice(-120) }) })
     .then(r => r.json())
     .then(d => {
       if (my !== seq) return;

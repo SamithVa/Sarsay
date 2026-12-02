@@ -8,5 +8,10 @@
  "loose_penalty": 4.0,
  "lat_penalty": 0.0,
  "prefix_penalty": 1.5,
- "cap_bonus": 3.0
+ "cap_bonus": 3.0,
+ "rr_w": 1.0,
+ "rr_a": 0.0,
+ "rr_k": 20,
+ "rr_beam": 40,
+ "rr_model": "base_ft"
 }

@@ -1,0 +1,34 @@
+{
+ "device": "cpu",
+ "model": "small_ft",
+ "k": 20,
+ "rerank_beam": 40,
+ "base_beam": 10,
+ "items": 100,
+ "ms_per_key": {
+  "spaced_base": {
+   "p50": 1.05,
+   "p95": 1.99,
+   "max": 45.96,
+   "keys": 7716
+  },
+  "spaced_rerank": {
+   "p50": 41.62,
+   "p95": 103.69,
+   "max": 250.37,
+   "keys": 7716
+  },
+  "nospace_base": {
+   "p50": 1.81,
+   "p95": 2.55,
+   "max": 122.08,
+   "keys": 6325
+  },
+  "nospace_rerank": {
+   "p50": 47.03,
+   "p95": 108.8,
+   "max": 214.96,
+   "keys": 6325
+  }
+ }
+}
