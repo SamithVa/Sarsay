@@ -73,6 +73,8 @@ keystroke ─► Lattice (engine/lattice.py) ─► Decoder (engine/decoder.py) 
 engine/        normalizer, trie, lattice, LM, decoder (also a CLI)
 pipeline/      align, build_lexicon, train_lm, tune, evaluate
 web/           app.py (FastAPI) + static/index.html
+engine-rs/     native (Rust) engine with a C API, used by the macOS IME offline
+macos/         Sarsay input method for macOS
 data/raw/      downloaded datasets (not tracked)
 data/processed/ built lexicon and LM (not tracked except small JSON configs)
 results/       bench_report.json (prediction dumps are not tracked)
