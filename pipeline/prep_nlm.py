@@ -74,6 +74,8 @@ def main():
     ap.add_argument("--procs", type=int, default=64)
     ap.add_argument("--val-lines", type=int, default=20000)
     ap.add_argument("--indomain", action="store_true")
+    ap.add_argument("--akkhara", action="store_true", help="--indomain: also the Akkhara-Sing-Khmer targets")
+    ap.add_argument("--name", default="indomain", help="--indomain output name")
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     refs = [it["khmer"] for it in E.load("bench", 0)] + [it["khmer"] for it in E.load("dev", 0)]
@@ -84,7 +86,11 @@ def main():
     log(f"{len(refs)} reference sentences, {len(BAD)} banned windows")
     if args.indomain:
         import pandas as pd
-        lines = sorted(set(k for f in SAMDEI_TRAIN for k in pd.read_parquet(f"{SAMDEI}/{f}.parquet").khmer))
+        lines = set(k for f in SAMDEI_TRAIN for k in pd.read_parquet(f"{SAMDEI}/{f}.parquet").khmer)
+        if args.akkhara:
+            from pipeline import akkhara as AK
+            lines |= {k for _, k in AK.sentence_pairs()}
+        lines = sorted(lines)
     else:
         lines = open(CORPUS, encoding="utf-8").read().split("\n")
     log(f"{len(lines)} corpus lines")
@@ -101,8 +107,8 @@ def main():
         random.Random(0).shuffle(texts)
         s = "\n" + "\n".join(texts) + "\n"
         arr = np.fromiter((stoi.get(c, 1) for c in s), dtype=np.uint16, count=len(s))
-        arr.tofile(f"{OUT}/indomain.bin")
-        open(f"{OUT}/indomain.txt", "w", encoding="utf-8").write("\n".join(texts) + "\n")
+        arr.tofile(f"{OUT}/{args.name}.bin")
+        open(f"{OUT}/{args.name}.txt", "w", encoding="utf-8").write("\n".join(texts) + "\n")
         log(f"indomain: {len(texts)} unique lines, {len(arr)} tokens, {int((arr == 1).sum())} unk")
         return
     cnt = Counter()

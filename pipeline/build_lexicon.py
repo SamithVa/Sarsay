@@ -47,8 +47,16 @@ def bench_khmer():
     return keys
 
 
-def load_pairs():
+def load_pairs(akkhara=""):
+    """akkhara: comma list of Akkhara-Sing-Khmer parts: pairs, nolazy (pairs without the
+    lazy profile), manual, generated (the two lexicon configs)."""
     pairs = []
+    parts = set(akkhara.split(",")) if akkhara else set()
+    if parts:
+        from pipeline import akkhara as AK
+        if parts & {"pairs", "nolazy"}:
+            pairs += AK.sentence_pairs(("lazy",) if "nolazy" in parts else ())
+        log("loaded Akkhara sentence pairs", len(pairs))
     for f in sorted(glob.glob(f"{RAW}/samdei__samdei-type-finetuning-data/**/*.parquet", recursive=True)):
         if "/mrt_lists/" in f or "/validation/" in f:
             continue
@@ -74,6 +82,8 @@ def load_pairs():
         p = line.rstrip("\n").split("\t")
         if len(p) >= 2 and not line.startswith("#"):
             word_pairs.append((p[0], p[1]))
+    if parts & {"manual", "generated"}:
+        word_pairs += AK.word_pairs("manual" in parts, "generated" in parts)
     log("word-level pairs", len(word_pairs))
     return pairs, word_pairs
 
@@ -163,6 +173,7 @@ def main():
     ap.add_argument("--min-q", type=float, default=0.005, help="min P(khmer | latin) of a token pair")
     ap.add_argument("--alpha", type=float, default=0.0, help="add-alpha smoothing of P(latin | khmer)")
     ap.add_argument("--out", default=f"{OUT}/lexicon.tsv")
+    ap.add_argument("--akkhara", default="", help="add muyleanging/Akkhara-Sing-Khmer parts, e.g. pairs,manual")
     args = ap.parse_args()
     PRUNE.update(min_count=args.min_count, min_p=args.min_p, min_q=args.min_q, alpha=args.alpha, out=args.out)
     os.makedirs(OUT, exist_ok=True)
@@ -175,7 +186,7 @@ def main():
         log("reusing alignment counts from", args.counts_cache)
         return write_outputs(syl_c, tok_c, stats)
     banned = bench_khmer()
-    pairs, word_pairs = load_pairs()
+    pairs, word_pairs = load_pairs(args.akkhara)
     seen, uniq = set(), []
     dropped = 0
     for la, kh in pairs:
@@ -224,7 +235,7 @@ def write_outputs(syl_c, tok_c, stats):
             if lp > math.log(0.005):
                 syl_rows.append((s, p, c, lp))
     syl_rows.sort(key=lambda r: (r[0], -r[2]))
-    with open(f"{OUT}/syllables.tsv", "w", encoding="utf-8") as f:
+    with open(PRUNE["out"].replace("lexicon", "syllables"), "w", encoding="utf-8") as f:
         for r in syl_rows:
             f.write(f"{r[0]}\t{r[1]}\t{r[2]}\t{r[3]:.4f}\n")
     log("syllable rows", len(syl_rows))

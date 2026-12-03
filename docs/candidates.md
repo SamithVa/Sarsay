@@ -52,3 +52,35 @@ Bench, 2,094 items:
 Reranker weights re-tuned on dev for the new decoder: `rr_w` 0.6, `rr_a` 0.25, `rr_k` 10, `rr_beam` 40.
 Latency (200 bench items, per keystroke, p50 / p95 ms): no reranker 1.2 / 2.6 spaced and
 2.2 / 3.4 spaceless; with the reranker on the 4090 6.3 / 10.6 and 9.5 / 15.4.
+
+## Akkhara-Sing-Khmer data
+
+[`muyleanging/Akkhara-Sing-Khmer`](https://huggingface.co/datasets/muyleanging/Akkhara-Sing-Khmer)
+(gated, CC BY-SA 4.0, by Ing Muyleang) has 386k romanized/Khmer sentence pairs and 213k word pairs.
+Its train, validation and real_posts splits were used (not its test split), with the same bench/dev
+filter as the in-domain text (`pipeline/akkhara.py`).
+
+Dev, 3,000 items (spaced / spaceless CER):
+
+| Variant | dev CER |
+|---|---|
+| Phase 4 | 0.0703 / 0.0701 |
+| Akkhara Khmer added to the n-gram LM text (adopted) | 0.0692 / 0.0688 |
+| Akkhara pairs and words in the spelling lexicon | 0.0719 / 0.0705 |
+| both | 0.0717 / 0.0707 |
+| sentence pairs + hand-made words only, new LM | 0.0718 / 0.0706 |
+| sentence pairs without the lazy-typing profiles, new LM | 0.0711 / 0.0703 |
+
+Its spellings made the lexicon worse in every variant tried, so only the Khmer text is used
+(`prep_nlm --indomain --akkhara`, `build_lexicon --akkhara` stays off by default).
+
+Bench, 2,094 items:
+
+| Input | Phase 4 | Phase 5 | Phase 4 + reranker | Phase 5 + reranker |
+|---|---|---|---|---|
+| as typed | 0.0640 | 0.0630 | 0.0617 | 0.0615 |
+| spaces removed | 0.0680 | 0.0667 | 0.0649 | 0.0646 |
+
+Reranker re-tuned on dev: `rr_w` 0.5 (was 0.6), `rr_a` 0.25, `rr_k` 10, `rr_beam` 40. Latency
+(200 bench items, p50 / p95 ms per key): no reranker 1.1 / 2.2 spaced, 2.0 / 2.8 spaceless; with
+the reranker on the 4090 6.5 / 10.7 and 10.0 / 17.1.

@@ -10,7 +10,7 @@
  "prefix_penalty": 1.5,
  "cap_bonus": 6.0,
  "rr_k": 10,
- "rr_w": 0.6,
+ "rr_w": 0.5,
  "rr_a": 0.25,
  "rr_beam": 40,
  "loose_level": 1,

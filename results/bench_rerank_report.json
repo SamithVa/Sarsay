@@ -1,6 +1,6 @@
 {
  "params": {
-  "rr_w": 0.6,
+  "rr_w": 0.5,
   "rr_a": 0.25,
   "rr_k": 10,
   "model": "base_ft"
@@ -9,75 +9,75 @@
   "spaced": {
    "baseline": {
     "n": 2094,
-    "cer": 0.0636,
-    "exact": 0.2779,
+    "cer": 0.0625,
+    "exact": 0.2789,
     "top5": 0.2947
    },
    "reranked": {
     "n": 2094,
-    "cer": 0.0617,
-    "exact": 0.2832,
+    "cer": 0.0615,
+    "exact": 0.2818,
     "top5": 0.2942
    },
-   "oracle@k": 0.0577,
+   "oracle@k": 0.0573,
    "<=40": {
-    "baseline": 0.0651,
-    "reranked": 0.0622
+    "baseline": 0.0616,
+    "reranked": 0.0578
    },
    "41-80": {
-    "baseline": 0.0656,
-    "reranked": 0.0636
+    "baseline": 0.0655,
+    "reranked": 0.0639
    },
    "81-132": {
-    "baseline": 0.0565,
-    "reranked": 0.0545
+    "baseline": 0.0559,
+    "reranked": 0.0551
    },
    ">132": {
-    "baseline": 0.0788,
-    "reranked": 0.0776
+    "baseline": 0.0754,
+    "reranked": 0.0752
    },
    "with_context_items": {
     "n": 37,
-    "baseline": 0.1696,
-    "reranked": 0.1442,
-    "reranked_ctx": 0.1506
+    "baseline": 0.1521,
+    "reranked": 0.1347,
+    "reranked_ctx": 0.1395
    }
   },
   "nospace": {
    "baseline": {
     "n": 2094,
-    "cer": 0.0675,
-    "exact": 0.2722,
-    "top5": 0.2913
+    "cer": 0.0668,
+    "exact": 0.2813,
+    "top5": 0.3009
    },
    "reranked": {
     "n": 2094,
-    "cer": 0.0649,
-    "exact": 0.2784,
-    "top5": 0.2918
+    "cer": 0.0646,
+    "exact": 0.2884,
+    "top5": 0.3004
    },
-   "oracle@k": 0.0602,
+   "oracle@k": 0.0599,
    "<=40": {
-    "baseline": 0.075,
-    "reranked": 0.0689
+    "baseline": 0.0744,
+    "reranked": 0.0633
    },
    "41-80": {
-    "baseline": 0.0678,
-    "reranked": 0.0645
+    "baseline": 0.0675,
+    "reranked": 0.0644
    },
    "81-132": {
-    "baseline": 0.0595,
-    "reranked": 0.0573
+    "baseline": 0.0586,
+    "reranked": 0.0575
    },
    ">132": {
-    "baseline": 0.0871,
-    "reranked": 0.085
+    "baseline": 0.0859,
+    "reranked": 0.0834
    },
    "with_context_items": {
     "n": 37,
-    "baseline": 0.1823,
-    "reranked": 0.1712,
-    "reranked_ctx": 0.1632
+    "baseline": 0.1791,
+    "reranked": 0.1632,
+    "reranked_ctx": 0.1712
    }
   }
  }

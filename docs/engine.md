@@ -59,6 +59,7 @@ python3 -m venv .venv
    | `Chhunneng/khmer-text-transliteration` | word pairs |
    | `pheasaKhmer/khmer-engine` (GitHub) | word pairs and dictionary |
    | `netra-ai-lab/AkaraAlpha` | dictionary words |
+   | `muyleanging/Akkhara-Sing-Khmer` (gated HF dataset, CC BY-SA 4.0, by Ing Muyleang) | extra Khmer text for the language model |
 
    ```bash
    hf download samdei/samdei-type-bench --repo-type dataset --local-dir data/raw/samdei__samdei-type-bench
@@ -68,16 +69,18 @@ python3 -m venv .venv
 
    ```bash
    .venv/bin/python -m pipeline.prep_nlm --procs 64 && .venv/bin/python -m pipeline.prep_nlm --indomain
-   .venv/bin/python -m pipeline.train_lm --procs 64 --extra data/processed/nlm/indomain.txt --extra-times 3
+   .venv/bin/python -m pipeline.prep_nlm --indomain --akkhara --name indomain_akk
+   .venv/bin/python -m pipeline.train_lm --procs 64 --extra data/processed/nlm/indomain_akk.txt --extra-times 3
    .venv/bin/python -m pipeline.build_lexicon --procs 96 --counts-cache data/processed/align_counts.pkl
    .venv/bin/python -m pipeline.tune                       # dev-split weight search -> decoder_params.json
    .venv/bin/python -m pipeline.evaluate                   # samdei-type-bench -> results/
    ```
 
-   `prep_nlm --indomain` writes the in-domain text (bench and dev sentences removed). `train_lm`
+   `prep_nlm --indomain` writes the in-domain text (bench and dev sentences removed); `--akkhara`
+   adds the Akkhara-Sing-Khmer Khmer sentences (train, validation and real_posts splits, same filter). `train_lm`
    takes ~4 min. `build_lexicon` takes ~20 min for the EM alignment; with `--counts-cache` it
    keeps the alignment counts, so later runs only re-prune (~1 min). Outputs land in
-   `data/processed/`: `lm.npz` (467 MB), `lexicon.tsv`, `syllables.tsv`, `latin_words.tsv`,
+   `data/processed/`: `lm.npz` (486 MB), `lexicon.tsv`, `syllables.tsv`, `latin_words.tsv`,
    `decoder_params.json`.
 
 ## Command line and web playground
